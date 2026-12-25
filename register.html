@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- 
+        Student Name: Zaki Atef Abu Zarqa
+        University ID: 1320233109
+        Course: Web Development 1 - Week 2 (Registration Form Task)
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نموذج التسجيل - Zaki Atef Abu Zarqa</title>
+</head>
+<body>
+
+    <header>
+        <h1>نموذج إنشاء حساب جديد</h1>
+        <p>يرجى تعبئة كافة الحقول التالية لإنشاء حسابك في النظام.</p>
+    </header>
+
+    <hr>
+
+    <main>
+        <!-- تنبيه: يجب استخدام enctype="multipart/form-data" عند وجود رفع للملفات -->
+        <form action="/submit-registration" method="POST" enctype="multipart/form-data">
+
+            <!-- المجموعة الأولى: البيانات الشخصية -->
+            <fieldset>
+                <legend>البيانات الشخصية</legend>
+
+                <!-- 1. Text Input (الاسم الكامل) -->
+                <label for="fullname">الاسم الكامل:</label><br>
+                <input type="text" id="fullname" name="fullname" placeholder="أدخل اسمك الثلاثي" required minlength="3" maxlength="50"><br><br>
+
+                <!-- 2. Email Input (البريد الإلكتروني) -->
+                <label for="email">البريد الإلكتروني:</label><br>
+                <input type="email" id="email" name="email" placeholder="example@domain.com" required><br><br>
+
+                <!-- 3. Password Input (كلمة المرور) -->
+                <label for="password">كلمة المرور (8 خانات على الأقل):</label><br>
+                <input type="password" id="password" name="password" placeholder="********" required minlength="8"><br><br>
+
+                <!-- 4. Date Input (تاريخ الميلاد) -->
+                <label for="dob">تاريخ الميلاد:</label><br>
+                <input type="date" id="dob" name="dob" min="1950-01-01" max="2010-12-31" required><br><br>
+
+                <!-- 5. Radio Buttons (الجنس) -->
+                <p>الجنس:</p>
+                <input type="radio" id="male" name="gender" value="male" required>
+                <label for="male">ذكر</label>
+                <input type="radio" id="female" name="gender" value="female">
+                <label for="female">أنثى</label>
+            </fieldset>
+
+            <br>
+
+            <!-- المجموعة الثانية: التفاصيل الأكاديمية والملفات -->
+            <fieldset>
+                <legend>التفاصيل الأكاديمية والمهنية</legend>
+
+                <!-- 6. Select Dropdown (التخصص) -->
+                <label for="major">التخصص الأكاديمي:</label><br>
+                <select id="major" name="major" required>
+                    <option value="">-- اختر التخصص --</option>
+                    <option value="computer-engineering">هندسة الحاسوب</option>
+                    <option value="software-engineering">هندسة البرمجيات</option>
+                    <option value="computer-science">علوم الحاسوب</option>
+                    <option value="it">تكنولوجيا المعلومات</option>
+                </select><br><br>
+
+                <!-- 7. File Upload Input (رفع الصورة الشخصية أو السيرة الذاتية) -->
+                <label for="avatar">الصورة الشخصية (ملف صورة):</label><br>
+                <input type="file" id="avatar" name="avatar" accept="image/*" required><br><br>
+
+                <!-- 8. Range Slider Input (مستوى الخبرة في البرمجة) -->
+                <label for="experience">مستوى الخبرة في البرمجة (من 1 إلى 10):</label><br>
+                <input type="range" id="experience" name="experience_level" min="1" max="10" value="5" step="1"><br><br>
+            </fieldset>
+
+            <br>
+
+            <!-- المجموعة الثالثة: الاهتمامات والنبذة التعريفية -->
+            <fieldset>
+                <legend>معلومات إضافية والشروط</legend>
+
+                <!-- 9. Checkboxes (الاهتمامات المتقاطعة) -->
+                <p>مجالات الاهتمام (يمكنك اختيار أكثر من مجال):</p>
+                <input type="checkbox" id="web" name="interests" value="web-development">
+                <label for="web">تطوير الويب</label><br>
+
+                <input type="checkbox" id="embedded" name="interests" value="embedded-systems">
+                <label for="embedded">الأنظمة المدمجة</label><br>
+
+                <input type="checkbox" id="ai" name="interests" value="artificial-intelligence">
+                <label for="ai">الذكاء الاصطناعي</label><br><br>
+
+                <!-- 10. Textarea (النبذة الشخصية) -->
+                <label for="bio">نبذة مختصرة عنك:</label><br>
+                <textarea id="bio" name="bio" rows="4" cols="50" placeholder="اكتب نبذة مختصرة عن اهتماماتك وأهدافك..." maxlength="300"></textarea><br><br>
+
+                <!-- 11. Checkbox for Validation (الموافقة على الشروط) -->
+                <input type="checkbox" id="terms" name="terms_agreement" required>
+                <label for="terms">أوافق على الشروط والأحكام الخاصة بالموقع</label>
+            </fieldset>
+
+            <br>
+
+            <!-- أزرار الإرسال وإعادة الضبط -->
+            <button type="submit">إرسال البيانات</button>
+            <button type="reset">إعادة ضبط النموذج</button>
+
+        </form>
+    </main>
+
+    <hr>
+
+    <footer>
+        <p>&copy; 2026 Zaki Atef Abu Zarqa (ID: 1320233109). جميع الحقوق محفوظة.</p>
+    </footer>
+
+</body>
+</html>
